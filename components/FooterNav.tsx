@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 interface NavItem {
     id: ViewType;
     icon: string;
-    labelKey: 'home' | 'income' | 'expenses' | 'more';
+    labelKey: 'home' | 'income' | 'expenses' | 'more' | 'settings';
 }
 
 const NAV_ITEMS: NavItem[] = [
@@ -13,6 +13,7 @@ const NAV_ITEMS: NavItem[] = [
     { id: ViewType.Income, icon: 'fas fa-money-bill-wave', labelKey: 'income' },
     { id: ViewType.Expenses, icon: 'fas fa-receipt', labelKey: 'expenses' },
     { id: ViewType.More, icon: 'fas fa-layer-group', labelKey: 'more' },
+    { id: ViewType.Settings, icon: 'fas fa-cog', labelKey: 'settings' },
 ];
 
 interface FooterNavProps {
@@ -23,7 +24,7 @@ interface FooterNavProps {
 const FooterNav: React.FC<FooterNavProps> = ({ activeView, setActiveView }) => {
     const { t } = useLanguage();
     return (
-        <nav className="fixed bottom-0 left-0 w-full bg-slate-800 text-slate-200 grid grid-cols-4 py-2 shadow-inner-top z-50 dark:bg-gray-900 dark:text-slate-300">
+        <nav className="fixed bottom-0 left-0 w-full bg-slate-800 text-slate-200 grid grid-cols-5 py-2 shadow-inner-top z-50 dark:bg-gray-900 dark:text-slate-300">
             {NAV_ITEMS.map((item) => (
                 <button
                     key={item.id}

@@ -41,27 +41,6 @@ const MoreView: React.FC<MoreViewProps> = ({ onSelectFeature }) => {
     // Reordered as per user request for simplified interaction.
     const features = [
         {
-            type: FeatureType.Settings,
-            icon: 'fas fa-user-cog',
-            title: t('about'),
-            description: t('aboutDescription'),
-            color: 'border-gray-500'
-        },
-        {
-            type: FeatureType.ActivityLog,
-            icon: 'fas fa-book-open',
-            title: t('activityLog'),
-            description: t('activityLogDescription'),
-            color: 'border-cyan-500'
-        },
-        {
-            type: FeatureType.Scheduled,
-            icon: 'fas fa-calendar-alt',
-            title: t('scheduled'),
-            description: t('scheduledDescription'),
-            color: 'border-orange-500'
-        },
-        {
             type: FeatureType.Savings,
             icon: 'fas fa-piggy-bank',
             title: t('savings'),
@@ -83,32 +62,11 @@ const MoreView: React.FC<MoreViewProps> = ({ onSelectFeature }) => {
             color: 'border-blue-500'
         },
         {
-            type: FeatureType.Calculator,
-            icon: 'fas fa-calculator',
-            title: t('calculator'),
-            description: t('calculatorDescription'),
-            color: 'border-slate-500'
-        },
-        {
-            type: FeatureType.Converter,
-            icon: 'fas fa-exchange-alt',
-            title: t('converter'),
-            description: t('converterDescription'),
-            color: 'border-blue-500'
-        },
-        {
-            type: FeatureType.Nutrition,
-            icon: 'fas fa-heartbeat',
-            title: t('nutrition'),
-            description: t('nutritionDescription'),
-            color: 'border-pink-500'
-        },
-        {
-            type: FeatureType.Calendar,
-            icon: 'fas fa-calendar-day',
-            title: t('calendar'),
-            description: t('calendarDescription'),
-            color: 'border-purple-500'
+            type: FeatureType.Reports,
+            icon: 'fas fa-file-invoice-dollar',
+            title: t('reports'),
+            description: t('reportsDescription'),
+            color: 'border-teal-500'
         },
         {
             type: FeatureType.Subscriptions,
@@ -118,12 +76,19 @@ const MoreView: React.FC<MoreViewProps> = ({ onSelectFeature }) => {
             color: 'border-indigo-500'
         },
         {
-            type: FeatureType.Reports,
-            icon: 'fas fa-file-invoice-dollar',
-            title: t('reports'),
-            description: t('reportsDescription'),
-            color: 'border-teal-500'
+            type: FeatureType.Scheduled,
+            icon: 'fas fa-calendar-alt',
+            title: t('scheduled'),
+            description: t('scheduledDescription'),
+            color: 'border-orange-500'
         },
+        {
+            type: FeatureType.ActivityLog,
+            icon: 'fas fa-book-open',
+            title: t('activityLog'),
+            description: t('activityLogDescription'),
+            color: 'border-cyan-500'
+        }
     ];
 
     return (
@@ -145,6 +110,30 @@ const MoreView: React.FC<MoreViewProps> = ({ onSelectFeature }) => {
                         }}
                     />
                 ))}
+            </div>
+
+            <div className="mt-16 mb-24 flex justify-center w-full">
+                <div className="relative p-8 rounded-3xl bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm border border-slate-200/50 dark:border-slate-700/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] text-center w-full max-w-sm overflow-hidden group">
+                    <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/5 to-teal-500/5 dark:from-emerald-400/5 dark:to-teal-400/5 transition-opacity duration-500 opacity-0 group-hover:opacity-100"></div>
+                    
+                    <h2 className="relative text-3xl font-black tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-400 dark:to-teal-400 mb-2 drop-shadow-sm">
+                        WALLET
+                    </h2>
+                    
+                    <div className="relative inline-flex items-center px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 mb-6 shadow-sm">
+                        <span className="text-[10px] uppercase font-mono font-semibold tracking-widest text-slate-500 dark:text-slate-400">
+                            Version 1.0 <span className="text-slate-400 dark:text-slate-500">(Build 2026)</span>
+                        </span>
+                    </div>
+                    
+                    <div className="relative flex items-center justify-center gap-3 text-xs tracking-widest uppercase">
+                        <span className="h-px w-6 bg-gradient-to-r from-transparent to-slate-300 dark:to-slate-600"></span>
+                        <span className="text-slate-500 dark:text-slate-400 font-medium">
+                            Designed by <span className="font-bold text-slate-800 dark:text-slate-200">Menkir</span>
+                        </span>
+                        <span className="h-px w-6 bg-gradient-to-l from-transparent to-slate-300 dark:to-slate-600"></span>
+                    </div>
+                </div>
             </div>
         </ViewContainer>
     );

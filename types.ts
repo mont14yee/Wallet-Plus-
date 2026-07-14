@@ -3,6 +3,7 @@ export enum ViewType {
     Income = 'income',
     Expenses = 'expenses',
     More = 'more',
+    Settings = 'settings',
 }
 
 export enum FeatureType {
@@ -13,8 +14,6 @@ export enum FeatureType {
     Converter = 'converter',
     Reports = 'reports',
     Nutrition = 'nutrition',
-    Settings = 'settings',
-    About = 'about',
     Loans = 'loans',
     Subscriptions = 'subscriptions',
     Scheduled = 'scheduled',

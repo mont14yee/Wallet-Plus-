@@ -29,6 +29,10 @@ interface TransactionViewProps {
     chartTitle: string;
     chartDataKey: string;
     chartColor: string;
+    pageBg?: string;
+    textColor?: string;
+    borderColor?: string;
+    summaryBgColor?: string;
 }
 
 const TransactionItem: React.FC<{ 
@@ -129,7 +133,7 @@ const TransactionForm: React.FC<{
 
 
 const TransactionView: React.FC<TransactionViewProps> = (props) => {
-    const { title, icon, items, total, onAddItem, onDeleteItem, categories, itemIcon, itemColor, formTitle, nameLabel, namePlaceholder, totalLabel, amountColor, categoryFilter, onClearFilter, onAddCategory, allItems, theme, chartTitle, chartDataKey, chartColor } = props;
+    const { title, icon, items, total, onAddItem, onDeleteItem, categories, itemIcon, itemColor, formTitle, nameLabel, namePlaceholder, totalLabel, amountColor, categoryFilter, onClearFilter, onAddCategory, allItems, theme, chartTitle, chartDataKey, chartColor, pageBg, textColor, borderColor, summaryBgColor: customSummaryBgColor } = props;
     const { t, currencySettings, language } = useLanguage();
     const [showForm, setShowForm] = useState(false);
     const [initialFormData, setInitialFormData] = useState<{ name: string; category: string } | null>(null);
@@ -226,14 +230,17 @@ const TransactionView: React.FC<TransactionViewProps> = (props) => {
         setShowForm(true);
     };
 
-    const summaryBgColor = amountColor === 'text-slate-600' 
+    const summaryBgColor = customSummaryBgColor || (amountColor === 'text-slate-600' 
         ? 'from-amber-50 to-amber-100 dark:from-amber-900/30 dark:to-amber-800/30' 
-        : 'from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30';
+        : 'from-red-100 to-red-200 dark:from-red-900/30 dark:to-red-800/30');
 
     return (
         <ViewContainer
             title={title}
             icon={icon}
+            bgColor={pageBg}
+            textColor={textColor}
+            borderColor={borderColor}
         >
             {categoryFilter && (
                 <div className="flex items-center justify-between bg-yellow-100 dark:bg-yellow-900/50 p-3 rounded-lg mb-6 shadow-sm border border-yellow-300 dark:border-yellow-700">

@@ -1,13 +1,14 @@
 
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { ViewType } from '../types';
+import { ViewType, FeatureType } from '../types';
 
 interface HeaderProps {
     activeView: ViewType;
+    onSelectFeature?: (feature: FeatureType, origin?: { x: number, y: number }) => void;
 }
 
-const Header: React.FC<HeaderProps> = ({ activeView }) => {
+const Header: React.FC<HeaderProps> = ({ activeView, onSelectFeature }) => {
     const { t } = useLanguage();
 
     if (activeView === ViewType.Dashboard) {
@@ -29,7 +30,7 @@ const Header: React.FC<HeaderProps> = ({ activeView }) => {
 
                         {/* Right Slot: Empty for balance */}
                         <div className="flex-1 min-w-0 flex justify-end">
-                           <div className="w-10 h-10"></div> {/* Placeholder for balance */}
+                            <div className="w-10 h-10"></div> {/* Placeholder for balance */}
                         </div>
                     </div>
                     <p className="text-xl font-semibold tracking-wider text-gray-600 dark:text-gray-300 mt-2 text-center px-4 max-w-3xl mx-auto">

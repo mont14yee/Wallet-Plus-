@@ -54,7 +54,7 @@ const CATEGORY_ICONS: Record<string, string> = {
 };
 
 // Colors matching CategoryChart.tsx for visual cohesion
-const CHART_COLORS = ['#64748b', '#2196f3', '#ff9800'];
+const CHART_COLORS = ['#10b981', '#f43f5e', '#ff9800', '#2196f3', '#8b5cf6', '#0ea5e9', '#ec4899', '#14b8a6', '#f59e0b', '#6366f1'];
 
 const getIconForCategory = (cat: string) => CATEGORY_ICONS[cat] || 'fa-tag';
 
@@ -221,8 +221,8 @@ const DashboardView: React.FC<DashboardViewProps> = ({ income, expenses, netAmou
         <ViewContainer title={t('dashboard')} icon="fas fa-chart-line">
             {/* Main Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                <StatCard title={t('totalIncome')} amount={income} icon="fas fa-arrow-up" color="#64748b" borderColor="border-slate-500" />
-                <StatCard title={t('totalExpenses')} amount={expenses} icon="fas fa-arrow-down" color="#f44336" borderColor="border-red-500" />
+                <StatCard title={t('totalIncome')} amount={income} icon="fas fa-arrow-up" color="#10b981" borderColor="border-emerald-500" />
+                <StatCard title={t('totalExpenses')} amount={expenses} icon="fas fa-arrow-down" color="#f43f5e" borderColor="border-rose-500" />
                 <StatCard title={t('netAmount')} amount={netAmount} icon="fas fa-balance-scale" color="#2196f3" borderColor="border-blue-500" />
             </div>
 

@@ -28,19 +28,23 @@ const ExpensesView: React.FC<ExpensesViewProps> = ({ items, allItems, total, add
             onDeleteItem={deleteExpense}
             categories={expenseCategories}
             itemIcon="fas fa-receipt"
-            itemColor="text-red-500"
+            itemColor="text-rose-500"
             formTitle={t('addNewExpense')}
             nameLabel={t('expenseName')}
             namePlaceholder={t('expenseNamePlaceholder')}
             totalLabel={t('totalExpenses')}
-            amountColor="text-red-500"
+            amountColor="text-rose-600"
             categoryFilter={categoryFilter}
             onClearFilter={onClearFilter}
             allItems={allItems}
             theme={theme}
             chartTitle={t('monthlyExpenseFlow')}
             chartDataKey="expense"
-            chartColor="#f44336"
+            chartColor="#f43f5e"
+            pageBg="bg-rose-50 dark:bg-rose-950/20"
+            textColor="text-rose-900 dark:text-rose-100"
+            borderColor="border-rose-200 dark:border-rose-800"
+            summaryBgColor="from-rose-100 to-rose-200 dark:from-rose-900/40 dark:to-rose-800/40"
         />
     );
 };

@@ -10,7 +10,7 @@ interface CategoryChartProps {
     onCategoryClick?: (category: string) => void;
 }
 
-const COLORS = ['#64748b', '#2196f3', '#ff9800'];
+const COLORS = ['#10b981', '#f43f5e', '#ff9800', '#2196f3', '#8b5cf6', '#0ea5e9', '#ec4899', '#14b8a6', '#f59e0b', '#6366f1'];
 
 
 const CustomTooltip: React.FC<any> = ({ active, payload }) => {

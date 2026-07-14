@@ -52,11 +52,8 @@ interface SettingsProps {
 const SettingsContent: React.FC<SettingsProps> = ({ theme, setTheme }) => {
     const { t, language, setLanguage, currencySettings, setCurrencySettings } = useLanguage();
     const [appLockEnabled, setAppLockEnabled] = useState(false);
-    const [billReminders, setBillReminders] = useState(true);
-    const [targetMilestones, setTargetMilestones] = useState(true);
-    const [largeTransactions, setLargeTransactions] = useState(false);
 
-    const [activeSection, setActiveSection] = useState<string | null>('appearance');
+    const [activeSection, setActiveSection] = useState<string | null>('language');
 
     const toggleSection = (sectionId: string) => {
         setActiveSection(activeSection === sectionId ? null : sectionId);
@@ -78,26 +75,14 @@ const SettingsContent: React.FC<SettingsProps> = ({ theme, setTheme }) => {
     );
     
     const sections = {
-        appearance: { id: 'appearance', title: t('sidebarAppearance'), icon: 'fas fa-paint-brush' },
         language: { id: 'language', title: t('sidebarLanguage'), icon: 'fas fa-language' },
         currency: { id: 'currency', title: t('sidebarCurrency'), icon: 'fas fa-coins' },
-        notifications: { id: 'notifications', title: t('sidebarNotifications'), icon: 'fas fa-bell' },
         security: { id: 'security', title: t('sidebarSecurity'), icon: 'fas fa-shield-alt' },
     };
 
     return (
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
             <h2 className="p-4 text-xl font-bold text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700">{t('settings')}</h2>
-            <AccordionSection 
-                {...sections.appearance}
-                isOpen={activeSection === sections.appearance.id}
-                onToggle={() => toggleSection(sections.appearance.id)}
-            >
-                <div className="flex items-center justify-between">
-                    <label htmlFor="darkModeToggle" className="font-semibold flex items-center gap-2"><i className="fas fa-moon"></i> {t('sidebarDarkMode')}</label>
-                    <ToggleSwitch isOn={theme === 'dark'} onToggle={() => setTheme(theme === 'light' ? 'dark' : 'light')} id="darkModeToggle" />
-                </div>
-            </AccordionSection>
 
             <AccordionSection 
                 {...sections.language}
@@ -118,7 +103,15 @@ const SettingsContent: React.FC<SettingsProps> = ({ theme, setTheme }) => {
                  <div className="space-y-4">
                     <div>
                         <label htmlFor="currencySymbol" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('sidebarCurrencySymbol')}</label>
-                        <input type="text" id="currencySymbol" value={currencySettings.symbol} onChange={(e) => setCurrencySettings({ symbol: e.target.value })} className="w-full bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-slate-500 text-sm" placeholder="e.g., $, €, ETB"/>
+                        <select id="currencySymbol" value={currencySettings.symbol} onChange={(e) => setCurrencySettings({ symbol: e.target.value })} className="w-full bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-slate-500 text-sm">
+                            <option value="$">$</option>
+                            <option value="Birr">Birr</option>
+                            <option value="€">€</option>
+                            <option value="£">£</option>
+                            <option value="¥">¥</option>
+                            <option value="₹">₹</option>
+                            <option value="₽">₽</option>
+                        </select>
                     </div>
                     <div>
                         <label htmlFor="symbolPlacement" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('sidebarSymbolPlacement')}</label>
@@ -138,27 +131,6 @@ const SettingsContent: React.FC<SettingsProps> = ({ theme, setTheme }) => {
                      <div>
                         <label htmlFor="decimalPlaces" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('sidebarDecimalPlaces')}</label>
                         <input type="number" id="decimalPlaces" min="0" max="6" value={currencySettings.decimalPlaces} onChange={(e) => { const val = parseInt(e.target.value, 10); if (!isNaN(val)) { setCurrencySettings({ decimalPlaces: val }) } }} className="w-full bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-slate-500 text-sm" />
-                    </div>
-                </div>
-            </AccordionSection>
-
-            <AccordionSection
-                {...sections.notifications}
-                isOpen={activeSection === sections.notifications.id}
-                onToggle={() => toggleSection(sections.notifications.id)}
-            >
-                 <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                        <label htmlFor="billRemindersToggle" className="font-medium text-sm">{t('sidebarBillReminders')}</label>
-                        <ToggleSwitch isOn={billReminders} onToggle={() => setBillReminders(!billReminders)} id="billRemindersToggle" />
-                    </div>
-                     <div className="flex items-center justify-between">
-                        <label htmlFor="targetMilestonesToggle" className="font-medium text-sm">{t('sidebarTargetMilestones')}</label>
-                        <ToggleSwitch isOn={targetMilestones} onToggle={() => setTargetMilestones(!targetMilestones)} id="targetMilestonesToggle" />
-                    </div>
-                     <div className="flex items-center justify-between">
-                        <label htmlFor="largeTransactionsToggle" className="font-medium text-sm">{t('sidebarLargeTransactions')}</label>
-                        <ToggleSwitch isOn={largeTransactions} onToggle={() => setLargeTransactions(!largeTransactions)} id="largeTransactionsToggle" />
                     </div>
                 </div>
             </AccordionSection>

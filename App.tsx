@@ -473,6 +473,13 @@ const App: React.FC = () => {
                     setFeatureOrigin(origin || null);
                     setActiveFeature(feature);
                 }} />;
+            case ViewType.Settings:
+                 return <div className="min-h-screen pt-4"><SettingsAndAboutView
+                        theme={theme}
+                        setTheme={setTheme}
+                        userProfile={userProfile}
+                        setUserProfile={setUserProfile}
+                    /></div>;
             default:
                 return <DashboardView 
                             theme={theme}
@@ -610,16 +617,6 @@ const App: React.FC = () => {
                  return <FullScreenContainer title={t('nutrition')} icon="fas fa-heartbeat">
                     <NutritionView shoppingList={shoppingListForTargets} />
                  </FullScreenContainer>;
-            case FeatureType.Settings:
-            case FeatureType.About:
-                 return <FullScreenContainer title={t('about')} icon="fas fa-user-cog">
-                    <SettingsAndAboutView
-                        theme={theme}
-                        setTheme={setTheme}
-                        userProfile={userProfile}
-                        setUserProfile={setUserProfile}
-                    />
-                 </FullScreenContainer>;
             default:
                 return null;
         }
@@ -628,7 +625,13 @@ const App: React.FC = () => {
     return (
         <div className="bg-black text-gray-200 min-h-screen pb-24 px-0">
             <div className="w-full">
-                <Header activeView={activeView} />
+                <Header 
+                    activeView={activeView} 
+                    onSelectFeature={(feature, origin) => {
+                        setFeatureOrigin(origin || null);
+                        setActiveFeature(feature);
+                    }}
+                />
                 <main>
                     {renderView()}
                 </main>

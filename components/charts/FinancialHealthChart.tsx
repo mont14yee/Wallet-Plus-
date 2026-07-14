@@ -59,8 +59,8 @@ const FinancialHealthChart: React.FC<FinancialHealthChartProps> = ({ theme, data
                     <YAxis tick={{ fill: textColor }} fontSize={12} tickFormatter={(value) => new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'short' }).format(value as number)}/>
                     <Tooltip content={<CustomTooltip />} cursor={{ fill: 'rgba(128, 128, 128, 0.1)' }} />
                     <Legend wrapperStyle={{ color: textColor }} />
-                    <Bar dataKey={t('income')} fill="#64748b" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey={t('expenses')} fill="#f44336" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey={t('income')} fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey={t('expenses')} fill="#f43f5e" radius={[4, 4, 0, 0]} />
                     <Line type="monotone" dataKey={t('netBalance')} stroke="#2196f3" strokeWidth={3} dot={{r: 4}} activeDot={{ r: 8 }} />
                 </ComposedChart>
             </ResponsiveContainer>

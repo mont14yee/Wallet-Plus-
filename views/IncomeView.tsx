@@ -29,12 +29,12 @@ const IncomeView: React.FC<IncomeViewProps> = ({ items, allItems, total, addInco
             onDeleteItem={deleteIncome}
             categories={categories}
             itemIcon="fas fa-money-bill-wave"
-            itemColor="text-slate-500"
+            itemColor="text-emerald-500"
             formTitle={t('addNewIncome')}
             nameLabel={t('incomeSource')}
             namePlaceholder={t('incomeSourcePlaceholder')}
             totalLabel={t('totalIncome')}
-            amountColor="text-slate-600"
+            amountColor="text-emerald-600"
             categoryFilter={categoryFilter}
             onClearFilter={onClearFilter}
             onAddCategory={addCategory}
@@ -42,7 +42,11 @@ const IncomeView: React.FC<IncomeViewProps> = ({ items, allItems, total, addInco
             theme={theme}
             chartTitle={t('monthlyIncomeFlow')}
             chartDataKey="income"
-            chartColor="#64748b"
+            chartColor="#10b981"
+            pageBg="bg-emerald-50 dark:bg-emerald-950/20"
+            textColor="text-emerald-900 dark:text-emerald-100"
+            borderColor="border-emerald-200 dark:border-emerald-800"
+            summaryBgColor="from-emerald-100 to-emerald-200 dark:from-emerald-900/40 dark:to-emerald-800/40"
         />
     );
 };
